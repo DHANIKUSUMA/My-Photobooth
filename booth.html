@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PhotoBooth</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <style>
+        /* Custom scrollbar hide if needed */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        </style>
+    </head>
+    <body class="bg-gradient-to-t from-white via-green-200 via-0% to-blue-200 min-h-screen flex flex-col items-center py-6 px-4 opacity-0 transition-opacity duration-700 ease-in-out">
+    
+    <div class="w-full max-w-6xl flex justify-start mb-6">
+        <a href="index.html" class="group flex items-center gap-2 bg-white px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all duration-300 text-gray-700 hover:text-black font-medium">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 group-hover:-translate-x-1 transition-transform">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+            </svg>
+            Kembali ke Beranda
+        </a>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-8 items-start justify-center w-full max-w-6xl">
+        
+        <div class="flex flex-col items-center w-full lg:w-auto">
+            <div class="bg-white p-3 rounded-2xl shadow-lg mb-4">
+                <video id="video" autoplay playsinline class="rounded-xl bg-black object-cover transform scale-x-[-1]"></video> 
+            </div>
+
+            <div class="flex gap-2 mb-6">
+                <button id="portraitBtn" class="px-4 py-2 text-sm font-medium rounded-full transition-all">Portrait</button>
+                <button id="landscapeBtn" class="px-4 py-2 text-sm font-medium rounded-full transition-all">Landscape</button>
+            </div>
+
+            <div class="flex gap-4">
+                <button id="snap" class="bg-black text-white px-8 py-3 rounded-full font-bold hover:bg-gray-800 transition shadow-lg active:scale-95">
+                Ambil Foto
+                </button>
+                <button id="reset" class="bg-red-500 text-white px-6 py-3 rounded-full font-bold hover:bg-red-600 transition shadow-lg hidden">
+                Ulangi
+                </button>
+            </div>
+
+            <div class="mt-8 text-center">
+                <p class="text-gray-600 mb-2 font-medium">Warna Frame</p>
+                <div class="flex gap-3 justify-center">
+                    <button class="w-8 h-8 rounded-full border border-gray-300 bg-white shadow-sm" onclick="setBg('#ffffff')"></button>
+                    <button class="w-8 h-8 rounded-full border border-gray-300 bg-black shadow-sm" onclick="setBg('#000000')"></button>
+                    <button class="w-8 h-8 rounded-full border border-gray-300 bg-pink-400 shadow-sm" onclick="setBg('#f472b6')"></button>
+                    <button class="w-8 h-8 rounded-full border border-gray-300 bg-blue-400 shadow-sm" onclick="setBg('#60a5fa')"></button>
+                    <button class="w-8 h-8 rounded-full border border-gray-300 bg-yellow-400 shadow-sm" onclick="setBg('#facc15')"></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col items-center">
+            <div id="frame" class="bg-white p-6 shadow-2xl transition-colors duration-300 mx-auto">
+                </div>
+        
+            <button onclick="downloadCanvas()" id="downloadBtn" class="mt-6 bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-full font-bold shadow-lg transition hidden transform hover:-translate-y-1">
+                Download Hasil
+            </button>
+        </div>
+
+    </div>
+
+    <canvas id="canvas" class="hidden"></canvas>
+    <div id="timer" class="hidden fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-black-500 text-9xl font-bold drop-shadow-lg z-50">3</div>
+
+    <script src="script.js"></script>
+    <script>
+    // 1. Saat halaman dimuat, hilangkan class 'opacity-0' agar perlahan muncul
+    window.addEventListener('DOMContentLoaded', () => {
+        document.body.classList.remove('opacity-0');
+    });
+
+    // 2. Tangkap semua link (tag <a>)
+    document.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault(); // Cegah pindah halaman langsung
+            const targetUrl = this.href;
+
+            // Tambahkan lagi 'opacity-0' agar perlahan menghilang
+            document.body.classList.add('opacity-0');
+
+            // Tunggu 700ms (sesuai duration-700 di CSS) baru pindah halaman
+            setTimeout(() => {
+                window.location.href = targetUrl;
+            }, 700);
+        });
+    });
+</script>
+</body>
+</html> 

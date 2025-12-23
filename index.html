@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>PhotoBooth</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-100 min-h-screen flex items-center justify-center opacity-0 transition-opacity duration-700 ease-in-out">
+
+  <div class="max-w-4xl w-full px-6">
+    <h1 class="text-4xl font-bold text-center mb-4">Hallo Welcome to My PhotoBooth</h1>
+    <h1 class="text-3xl font-bold text-center mb-2">
+      Pilih Layout Foto
+    </h1>
+    <p class="text-center text-gray-600 mb-8">
+      Tentukan gaya photobooth favoritmu
+    </p>
+
+    <!-- Pilihan Layout -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+
+      <!-- Layout 3x1 -->
+      <a href="booth.html?layout=3x1"
+         class="bg-white rounded-xl shadow hover:shadow-lg transition p-4 text-center">
+        <div class="grid grid-cols-1 gap-2 mb-4 w-fit mx-auto">
+          <div class="w-10 h-8 bg-gray-300 rounded"></div>
+          <div class="w-10 h-8 bg-gray-300 rounded"></div>
+          <div class="w-10 h-8 bg-gray-300 rounded"></div>
+        </div>
+        <h2 class="font-semibold text-lg">Layout 3 × 1</h2>
+        <p class="text-sm text-gray-500">3 foto vertikal</p>
+      </a>
+
+      <!-- Layout 2x1 -->
+      <a href="booth.html?layout=2x1"
+         class="bg-white rounded-xl shadow hover:shadow-lg transition p-4 text-center">
+        
+        <div class="grid grid-cols-1 gap-2 mb-4 justify-center w-fit mx-auto">
+          <div class="w-12 h-12 bg-gray-300 rounded"></div>
+          <div class="w-12 h-12 bg-gray-300 rounded"></div>
+        </div>
+
+        <h2 class="font-semibold text-lg">Layout 2 × 1</h2>
+        <p class="text-sm text-gray-500">2 foto Vertikal</p>
+      </a>
+
+      <!-- Layout 3x2 -->
+      <a href="booth.html?layout=2x3"
+         class="bg-white rounded-xl shadow hover:shadow-lg transition p-4 text-center">
+        
+        <div class="grid grid-cols-2 gap-2 mb-4 justify-center w-fit mx-auto">
+          <div class="w-10 h-8 bg-gray-300 rounded"></div>
+          <div class="w-10 h-8 bg-gray-300 rounded"></div>
+          <div class="w-10 h-8 bg-gray-300 rounded"></div>
+          <div class="w-10 h-8 bg-gray-300 rounded"></div>
+          <div class="w-10 h-8 bg-gray-300 rounded"></div>
+          <div class="w-10 h-8 bg-gray-300 rounded"></div>
+        </div>
+
+        <h2 class="font-semibold text-lg">Layout 2 × 3</h2>
+        <p class="text-sm text-gray-500">6 foto kotak</p>
+     </a>
+    </div>
+
+  </div>
+      <script>
+    // 1. Saat halaman dimuat, hilangkan class 'opacity-0' agar perlahan muncul
+    window.addEventListener('DOMContentLoaded', () => {
+        document.body.classList.remove('opacity-0');
+    });
+
+    // 2. Tangkap semua link (tag <a>)
+    document.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault(); // Cegah pindah halaman langsung
+            const targetUrl = this.href;
+
+            // Tambahkan lagi 'opacity-0' agar perlahan menghilang
+            document.body.classList.add('opacity-0');
+
+            // Tunggu 700ms (sesuai duration-700 di CSS) baru pindah halaman
+            setTimeout(() => {
+                window.location.href = targetUrl;
+            }, 700);
+        });
+    });
+</script>
+</body>
+</html>
