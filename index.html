@@ -2,88 +2,164 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>PhotoBooth</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My PhotoBooth — Pilih Layout</title>
+  <meta name="description" content="Buat foto booth kamu sendiri! Pilih layout foto favoritmu dan mulai berfoto dengan gaya.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-blue-100 min-h-screen flex items-center justify-center opacity-0 transition-opacity duration-700 ease-in-out">
+<body>
 
-  <div class="max-w-4xl w-full px-6">
-    <h1 class="text-4xl font-bold text-center mb-4">Hallo Welcome to My PhotoBooth</h1>
-    <h1 class="text-3xl font-bold text-center mb-2">
-      Pilih Layout Foto
-    </h1>
-    <p class="text-center text-gray-600 mb-8">
-      Tentukan gaya photobooth favoritmu
-    </p>
+  <!-- Animated background blobs -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
 
-    <!-- Pilihan Layout -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+  <main class="landing-main">
+    <!-- Hero Header -->
+    <header class="landing-header">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        <span>Dhani PhotoBooth Online</span>
+      </div>
+      <h1 class="landing-title">
+        Selamat Datang di
+        <span class="gradient-text">My PhotoBooth</span>
+      </h1>
+      <p class="landing-subtitle">
+        Pilih layout foto favoritmu dan mulai mengabadikan momen spesialmu ✨
+      </p>
+    </header>
+
+    <!-- Layout Selection Cards -->
+    <section class="layout-grid" id="layouts">
 
       <!-- Layout 3x1 -->
-      <a href="booth.html?layout=3x1"
-         class="bg-white rounded-xl shadow hover:shadow-lg transition p-4 text-center">
-        <div class="grid grid-cols-1 gap-2 mb-4 w-fit mx-auto">
-          <div class="w-10 h-8 bg-gray-300 rounded"></div>
-          <div class="w-10 h-8 bg-gray-300 rounded"></div>
-          <div class="w-10 h-8 bg-gray-300 rounded"></div>
+      <a href="booth.html?layout=3x1" class="layout-card" id="card-3x1">
+        <div class="card-glow"></div>
+        <div class="card-content">
+          <div class="card-preview">
+            <div class="preview-grid preview-3x1">
+              <div class="preview-slot"></div>
+              <div class="preview-slot"></div>
+              <div class="preview-slot"></div>
+            </div>
+          </div>
+          <div class="card-info">
+            <h2 class="card-title">Layout 3 × 1</h2>
+            <p class="card-desc">3 foto vertikal — klasik & elegan</p>
+          </div>
+          <div class="card-arrow">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/>
+              <path d="m12 5 7 7-7 7"/>
+            </svg>
+          </div>
         </div>
-        <h2 class="font-semibold text-lg">Layout 3 × 1</h2>
-        <p class="text-sm text-gray-500">3 foto vertikal</p>
       </a>
 
       <!-- Layout 2x1 -->
-      <a href="booth.html?layout=2x1"
-         class="bg-white rounded-xl shadow hover:shadow-lg transition p-4 text-center">
-        
-        <div class="grid grid-cols-1 gap-2 mb-4 justify-center w-fit mx-auto">
-          <div class="w-12 h-12 bg-gray-300 rounded"></div>
-          <div class="w-12 h-12 bg-gray-300 rounded"></div>
+      <a href="booth.html?layout=2x1" class="layout-card" id="card-2x1">
+        <div class="card-glow"></div>
+        <div class="card-content">
+          <div class="card-preview">
+            <div class="preview-grid preview-2x1">
+              <div class="preview-slot"></div>
+              <div class="preview-slot"></div>
+            </div>
+          </div>
+          <div class="card-info">
+            <h2 class="card-title">Layout 2 × 1</h2>
+            <p class="card-desc">2 foto vertikal — simpel & modern</p>
+          </div>
+          <div class="card-arrow">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/>
+              <path d="m12 5 7 7-7 7"/>
+            </svg>
+          </div>
         </div>
-
-        <h2 class="font-semibold text-lg">Layout 2 × 1</h2>
-        <p class="text-sm text-gray-500">2 foto Vertikal</p>
       </a>
 
-      <!-- Layout 3x2 -->
-      <a href="booth.html?layout=2x3"
-         class="bg-white rounded-xl shadow hover:shadow-lg transition p-4 text-center">
-        
-        <div class="grid grid-cols-2 gap-2 mb-4 justify-center w-fit mx-auto">
-          <div class="w-10 h-8 bg-gray-300 rounded"></div>
-          <div class="w-10 h-8 bg-gray-300 rounded"></div>
-          <div class="w-10 h-8 bg-gray-300 rounded"></div>
-          <div class="w-10 h-8 bg-gray-300 rounded"></div>
-          <div class="w-10 h-8 bg-gray-300 rounded"></div>
-          <div class="w-10 h-8 bg-gray-300 rounded"></div>
+      <!-- Layout 2x3 -->
+      <a href="booth.html?layout=2x3" class="layout-card" id="card-2x3">
+        <div class="card-glow"></div>
+        <div class="card-content">
+          <div class="card-preview">
+            <div class="preview-grid preview-2x3">
+              <div class="preview-slot"></div>
+              <div class="preview-slot"></div>
+              <div class="preview-slot"></div>
+              <div class="preview-slot"></div>
+              <div class="preview-slot"></div>
+              <div class="preview-slot"></div>
+            </div>
+          </div>
+          <div class="card-info">
+            <h2 class="card-title">Layout 2 × 3</h2>
+            <p class="card-desc">6 foto grid — penuh ekspresi</p>
+          </div>
+          <div class="card-arrow">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/>
+              <path d="m12 5 7 7-7 7"/>
+            </svg>
+          </div>
         </div>
+      </a>
 
-        <h2 class="font-semibold text-lg">Layout 2 × 3</h2>
-        <p class="text-sm text-gray-500">6 foto kotak</p>
-     </a>
-    </div>
+    </section>
 
-  </div>
-      <script>
-    // 1. Saat halaman dimuat, hilangkan class 'opacity-0' agar perlahan muncul
+    <!-- Footer -->
+    <footer class="landing-footer">
+      <p>Made with Dhani — My PhotoBooth</p>
+    </footer>
+  </main>
+
+  <script>
+    // Fade-in on load
     window.addEventListener('DOMContentLoaded', () => {
-        document.body.classList.remove('opacity-0');
+      document.body.classList.add('loaded');
     });
 
-    // 2. Tangkap semua link (tag <a>)
+    // Smooth fade-out transition on link click
     document.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault(); // Cegah pindah halaman langsung
-            const targetUrl = this.href;
-
-            // Tambahkan lagi 'opacity-0' agar perlahan menghilang
-            document.body.classList.add('opacity-0');
-
-            // Tunggu 700ms (sesuai duration-700 di CSS) baru pindah halaman
-            setTimeout(() => {
-                window.location.href = targetUrl;
-            }, 700);
-        });
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetUrl = this.href;
+        document.body.classList.add('fade-out');
+        setTimeout(() => {
+          window.location.href = targetUrl;
+        }, 500);
+      });
     });
-</script>
+
+    // Tilt effect on cards (mouse tracking)
+    document.querySelectorAll('.layout-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = (y - centerY) / 12;
+        const rotateY = (centerX - x) / 12;
+
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+        
+        // Move glow
+        const glow = card.querySelector('.card-glow');
+        glow.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(184, 134, 11, 0.12), transparent 60%)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+        const glow = card.querySelector('.card-glow');
+        glow.style.background = 'transparent';
+      });
+    });
+  </script>
 </body>
 </html>

@@ -1,95 +1,179 @@
 <!DOCTYPE html>
 <html lang="id">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>PhotoBooth</title>
-        <script src="https://cdn.tailwindcss.com"></script>
-        <style>
-        /* Custom scrollbar hide if needed */
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        </style>
-    </head>
-    <body class="bg-gradient-to-t from-white via-green-200 via-0% to-blue-200 min-h-screen flex flex-col items-center py-6 px-4 opacity-0 transition-opacity duration-700 ease-in-out">
-    
-    <div class="w-full max-w-6xl flex justify-start mb-6">
-        <a href="index.html" class="group flex items-center gap-2 bg-white px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all duration-300 text-gray-700 hover:text-black font-medium">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 group-hover:-translate-x-1 transition-transform">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhotoBooth — Ambil Foto</title>
+  <meta name="description" content="Ambil foto dengan layout pilihanmu. Atur warna frame, tambahkan stiker lucu, dan download hasilnya!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Animated background blobs -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <main class="booth-main">
+    <!-- Top Bar -->
+    <nav class="booth-topbar">
+      <a href="index.html" class="back-btn" id="backBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
+        </svg>
+        Kembali
+      </a>
+      <h1 class="booth-title gradient-text">My PhotoBooth</h1>
+    </nav>
+
+    <!-- Main Booth Content -->
+    <div class="booth-content">
+
+      <!-- Left: Camera Panel -->
+      <div class="camera-panel">
+        <!-- Camera Preview -->
+        <div class="video-wrapper">
+          <video id="video" autoplay playsinline></video>
+        </div>
+
+        <!-- Orientation Toggle -->
+        <div class="orient-toggle">
+          <button id="portraitBtn" class="orient-btn">Portrait</button>
+          <button id="landscapeBtn" class="orient-btn">Landscape</button>
+        </div>
+
+        <!-- Snap & Reset -->
+        <div class="action-buttons">
+          <button id="snap" class="btn btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+              <circle cx="12" cy="13" r="3"/>
             </svg>
-            Kembali ke Beranda
-        </a>
-    </div>
-
-    <div class="flex flex-col lg:flex-row gap-8 items-start justify-center w-full max-w-6xl">
-        
-        <div class="flex flex-col items-center w-full lg:w-auto">
-            <div class="bg-white p-3 rounded-2xl shadow-lg mb-4">
-                <video id="video" autoplay playsinline class="rounded-xl bg-black object-cover transform scale-x-[-1]"></video> 
-            </div>
-
-            <div class="flex gap-2 mb-6">
-                <button id="portraitBtn" class="px-4 py-2 text-sm font-medium rounded-full transition-all">Portrait</button>
-                <button id="landscapeBtn" class="px-4 py-2 text-sm font-medium rounded-full transition-all">Landscape</button>
-            </div>
-
-            <div class="flex gap-4">
-                <button id="snap" class="bg-black text-white px-8 py-3 rounded-full font-bold hover:bg-gray-800 transition shadow-lg active:scale-95">
-                Ambil Foto
-                </button>
-                <button id="reset" class="bg-red-500 text-white px-6 py-3 rounded-full font-bold hover:bg-red-600 transition shadow-lg hidden">
-                Ulangi
-                </button>
-            </div>
-
-            <div class="mt-8 text-center">
-                <p class="text-gray-600 mb-2 font-medium">Warna Frame</p>
-                <div class="flex gap-3 justify-center">
-                    <button class="w-8 h-8 rounded-full border border-gray-300 bg-white shadow-sm" onclick="setBg('#ffffff')"></button>
-                    <button class="w-8 h-8 rounded-full border border-gray-300 bg-black shadow-sm" onclick="setBg('#000000')"></button>
-                    <button class="w-8 h-8 rounded-full border border-gray-300 bg-pink-400 shadow-sm" onclick="setBg('#f472b6')"></button>
-                    <button class="w-8 h-8 rounded-full border border-gray-300 bg-blue-400 shadow-sm" onclick="setBg('#60a5fa')"></button>
-                    <button class="w-8 h-8 rounded-full border border-gray-300 bg-yellow-400 shadow-sm" onclick="setBg('#facc15')"></button>
-                </div>
-            </div>
+            Ambil Foto
+          </button>
+          <button id="reset" class="btn btn-danger hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+            Ulangi
+          </button>
         </div>
 
-        <div class="flex flex-col items-center">
-            <div id="frame" class="bg-white p-6 shadow-2xl transition-colors duration-300 mx-auto">
-                </div>
-        
-            <button onclick="downloadCanvas()" id="downloadBtn" class="mt-6 bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-full font-bold shadow-lg transition hidden transform hover:-translate-y-1">
-                Download Hasil
-            </button>
+        <!-- Controls Row: Color + Stickers side by side on desktop -->
+        <div class="controls-row">
+          <!-- Frame Color Picker -->
+          <div class="color-picker-section">
+            <p>🎨 Warna Frame</p>
+            <div class="color-swatches">
+              <button class="color-swatch active" style="background: #ffffff" onclick="setBg('#ffffff')" data-color="#ffffff" id="swatch-white"></button>
+              <button class="color-swatch" style="background: #000000" onclick="setBg('#000000')" data-color="#000000" id="swatch-black"></button>
+              <button class="color-swatch" style="background: linear-gradient(135deg, #b8860b, #d4940a)" onclick="setBg('#b8860b')" data-color="#b8860b" id="swatch-gold"></button>
+              <button class="color-swatch" style="background: #b87333" onclick="setBg('#b87333')" data-color="#b87333" id="swatch-copper"></button>
+              <button class="color-swatch" style="background: #f5e6d0" onclick="setBg('#f5e6d0')" data-color="#f5e6d0" id="swatch-cream"></button>
+              <button class="color-swatch" style="background: #6b8e23" onclick="setBg('#6b8e23')" data-color="#6b8e23" id="swatch-olive"></button>
+            </div>
+          </div>
+
+          <!-- Sticker Picker -->
+          <div class="sticker-picker-section">
+            <p>✨ Stiker Lucu</p>
+            <div class="sticker-grid" id="stickerGrid">
+              <button class="sticker-item" data-sticker="😍" title="Heart Eyes">😍</button>
+              <button class="sticker-item" data-sticker="🥰" title="Smiling Hearts">🥰</button>
+              <button class="sticker-item" data-sticker="😜" title="Winking Tongue">😜</button>
+              <button class="sticker-item" data-sticker="🤪" title="Zany Face">🤪</button>
+              <button class="sticker-item" data-sticker="😎" title="Cool">😎</button>
+              <button class="sticker-item" data-sticker="🤩" title="Star Struck">🤩</button>
+              <button class="sticker-item" data-sticker="🥳" title="Party">🥳</button>
+              <button class="sticker-item" data-sticker="😇" title="Angel">😇</button>
+              <button class="sticker-item" data-sticker="❤️" title="Red Heart">❤️</button>
+              <button class="sticker-item" data-sticker="💛" title="Yellow Heart">💛</button>
+              <button class="sticker-item" data-sticker="💕" title="Two Hearts">💕</button>
+              <button class="sticker-item" data-sticker="💖" title="Sparkling Heart">💖</button>
+              <button class="sticker-item" data-sticker="⭐" title="Star">⭐</button>
+              <button class="sticker-item" data-sticker="✨" title="Sparkles">✨</button>
+              <button class="sticker-item" data-sticker="🌟" title="Glowing Star">🌟</button>
+              <button class="sticker-item" data-sticker="💫" title="Dizzy Star">💫</button>
+              <button class="sticker-item" data-sticker="🦋" title="Butterfly">🦋</button>
+              <button class="sticker-item" data-sticker="🌸" title="Cherry Blossom">🌸</button>
+              <button class="sticker-item" data-sticker="🌺" title="Hibiscus">🌺</button>
+              <button class="sticker-item" data-sticker="🌈" title="Rainbow">🌈</button>
+              <button class="sticker-item" data-sticker="🎀" title="Ribbon">🎀</button>
+              <button class="sticker-item" data-sticker="👑" title="Crown">👑</button>
+              <button class="sticker-item" data-sticker="🎉" title="Party Popper">🎉</button>
+              <button class="sticker-item" data-sticker="🔥" title="Fire">🔥</button>
+              <button class="sticker-item" data-sticker="💯" title="100">💯</button>
+              <button class="sticker-item" data-sticker="🍕" title="Pizza">🍕</button>
+              <button class="sticker-item" data-sticker="🧸" title="Teddy Bear">🧸</button>
+              <button class="sticker-item" data-sticker="🐱" title="Cat">🐱</button>
+              <button class="sticker-item" data-sticker="🐶" title="Dog">🐶</button>
+              <button class="sticker-item" data-sticker="🦄" title="Unicorn">🦄</button>
+            </div>
+            <p class="sticker-hint">Klik stiker lalu klik di area frame untuk menempatkan</p>
+          </div>
         </div>
+      </div>
+
+      <!-- Right: Frame Output -->
+      <div class="frame-panel">
+        <div id="frame"></div>
+
+        <div class="frame-actions">
+          <button id="clearStickersBtn" class="btn btn-outline hidden" onclick="clearAllStickers()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+            </svg>
+            Hapus Stiker
+          </button>
+
+          <button onclick="downloadCanvas()" id="downloadBtn" class="btn btn-success hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download Hasil
+          </button>
+        </div>
+      </div>
 
     </div>
+  </main>
 
-    <canvas id="canvas" class="hidden"></canvas>
-    <div id="timer" class="hidden fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-black-500 text-9xl font-bold drop-shadow-lg z-50">3</div>
+  <canvas id="canvas" class="hidden"></canvas>
+  <div id="timer" class="hidden">3</div>
 
-    <script src="script.js"></script>
-    <script>
-    // 1. Saat halaman dimuat, hilangkan class 'opacity-0' agar perlahan muncul
+  <script src="script.js"></script>
+  <script>
+    // Fade-in on load
     window.addEventListener('DOMContentLoaded', () => {
-        document.body.classList.remove('opacity-0');
+      document.body.classList.add('loaded');
     });
 
-    // 2. Tangkap semua link (tag <a>)
+    // Smooth fade-out transition on link click
     document.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault(); // Cegah pindah halaman langsung
-            const targetUrl = this.href;
-
-            // Tambahkan lagi 'opacity-0' agar perlahan menghilang
-            document.body.classList.add('opacity-0');
-
-            // Tunggu 700ms (sesuai duration-700 di CSS) baru pindah halaman
-            setTimeout(() => {
-                window.location.href = targetUrl;
-            }, 700);
-        });
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetUrl = this.href;
+        document.body.classList.add('fade-out');
+        setTimeout(() => {
+          window.location.href = targetUrl;
+        }, 500);
+      });
     });
-</script>
+
+    // Color swatch active state
+    document.querySelectorAll('.color-swatch').forEach(swatch => {
+      swatch.addEventListener('click', () => {
+        document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+        swatch.classList.add('active');
+      });
+    });
+  </script>
 </body>
-</html> 
+</html>
